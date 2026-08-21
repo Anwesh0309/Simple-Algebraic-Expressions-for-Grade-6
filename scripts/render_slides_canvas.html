@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>HD Story Slide Renderer</title>
+  <style>
+    body { background: #000; margin: 0; padding: 20px; color: white; font-family: sans-serif; }
+    canvas { border: 2px solid #a855f7; border-radius: 12px; margin: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Rendering 8 HD Story Slide Canvas Images...</h1>
+  <div id="container"></div>
+
+  <script>
+    const slidesData = [
+      { num: 1, title: "Mika's Mystery Energy Box", formula: "Unknown Energy = x", badge: "MYSTERY VARIABLE x" },
+      { num: 2, title: "Adding Power Cells ➕", formula: "Expression: x + 7", badge: "ADDITION RULE" },
+      { num: 3, title: "Multiple Power Cores 🔋🔋", formula: "Expression: 4x", badge: "MULTIPLICATION RULE" },
+      { num: 4, title: "Subtracting Energy ➖", formula: "Expression: 3x − 2", badge: "SUBTRACTION RULE" },
+      { num: 5, title: "Bracketed Gear Groups ⚙️", formula: "Expression: 2(x + 3)", badge: "BRACKET RULE" },
+      { num: 6, title: "The Grand Unboxing 🔓", formula: "Substitution: 4(5) + 7 = 27", badge: "VALUE REVEALED" },
+      { num: 7, title: "Twin Variables & Formulas 🏙️", formula: "P = 2(l + b)  |  3a − 2b", badge: "TWIN VARIABLES" },
+      { num: 8, title: "Substitution City Unlocked! 🏆", formula: "Master Architect Certified 100%", badge: "FULL MASTERY" }
+    ];
+
+    function drawSlide(slide) {
+      const cvs = document.createElement('canvas');
+      cvs.width = 1200;
+      cvs.height = 800;
+      cvs.id = `canvas_slide${slide.num}`;
+      const ctx = cvs.getContext('2d');
+
+      // 1. Background Gradient
+      const bgGrad = ctx.createLinearGradient(0, 0, 1200, 800);
+      bgGrad.addColorStop(0, '#130932');
+      bgGrad.addColorStop(0.5, '#1e104e');
+      bgGrad.addColorStop(1, '#0b0420');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, 1200, 800);
+
+      // 2. Stars / Nebula Particle Grid
+      ctx.fillStyle = 'rgba(192, 132, 252, 0.4)';
+      for (let i = 0; i < 60; i++) {
+        const x = (i * 197) % 1200;
+        const y = (i * 131) % 800;
+        const r = (i % 3) + 1.5;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Tech Grid Lines
+      ctx.strokeStyle = 'rgba(168, 85, 247, 0.15)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < 1200; x += 80) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 800); ctx.stroke();
+      }
+      for (let y = 0; y < 800; y += 80) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1200, y); ctx.stroke();
+      }
+
+      // 3. Outer Glass Frame Card
+      ctx.save();
+      ctx.fillStyle = 'rgba(27, 18, 70, 0.85)';
+      ctx.strokeStyle = '#c084fc';
+      ctx.lineWidth = 4;
+      ctx.shadowColor = '#a855f7';
+      ctx.shadowBlur = 20;
+      ctx.beginPath();
+      ctx.roundRect(40, 40, 1120, 720, 24);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      // 4. Header Bar
+      ctx.save();
+      ctx.fillStyle = '#271b56';
+      ctx.strokeStyle = '#f5b301';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(70, 60, 1060, 80, 20);
+      ctx.fill();
+      ctx.stroke();
+
+      // Header Text
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 34px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(slide.title, 600, 100);
+
+      // Mika Badge
+      ctx.fillStyle = '#4c1d95';
+      ctx.beginPath(); ctx.roundRect(90, 75, 160, 50, 14); ctx.fill();
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 18px sans-serif';
+      ctx.fillText('👧 MIKA', 170, 100);
+
+      // Byte Badge
+      ctx.fillStyle = '#0369a1';
+      ctx.beginPath(); ctx.roundRect(950, 75, 160, 50, 14); ctx.fill();
+      ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 18px sans-serif';
+      ctx.fillText('🤖 BYTE', 1030, 100);
+      ctx.restore();
+
+      // 5. Main Workspace Card
+      ctx.save();
+      ctx.fillStyle = 'rgba(15, 8, 42, 0.9)';
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(70, 165, 1060, 470, 20);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      // Slide-specific Artwork Rendering inside Workspace
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      if (slide.num === 1) {
+        // 3D Golden Mystery Box x
+        ctx.shadowColor = '#f5b301'; ctx.shadowBlur = 30;
+        const boxGrad = ctx.createLinearGradient(450, 220, 750, 520);
+        boxGrad.addColorStop(0, '#fde047');
+        boxGrad.addColorStop(0.5, '#d97706');
+        boxGrad.addColorStop(1, '#78350f');
+        ctx.fillStyle = boxGrad;
+        ctx.beginPath(); ctx.roundRect(450, 220, 300, 280, 28); ctx.fill();
+
+        // 3D Bevel Edge
+        ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 6; ctx.stroke();
+
+        // Big Letter x
+        ctx.shadowColor = '#3b0764'; ctx.shadowBlur = 10;
+        ctx.fillStyle = '#3b0764'; ctx.font = 'bold 130px sans-serif';
+        ctx.fillText('x', 600, 350);
+
+        // Sparks & Questions
+        ctx.fillStyle = '#fde047'; ctx.font = 'bold 44px sans-serif';
+        ctx.fillText('?', 400, 260); ctx.fillText('?', 800, 270);
+        ctx.fillText('⚡', 380, 450); ctx.fillText('⚡', 820, 440);
+
+        ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 24px sans-serif';
+        ctx.fillText('VARIABLE x REPRESENTS THE SECRET QUANTITY', 600, 570);
+      }
+      else if (slide.num === 2) {
+        // Box x
+        ctx.fillStyle = '#d97706'; ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.roundRect(140, 240, 220, 220, 24); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#3b0764'; ctx.font = 'bold 90px sans-serif'; ctx.fillText('x', 250, 345);
+
+        // Plus Sign
+        ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 80px sans-serif'; ctx.fillText('+', 420, 345);
+
+        // 7 Power Cells
+        ctx.fillStyle = '#1e1b4b'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.roundRect(520, 220, 520, 260, 24); ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#eab308';
+        for (let i = 0; i < 7; i++) {
+          const cx = 560 + (i % 4) * 115;
+          const cy = 250 + Math.floor(i / 4) * 105;
+          ctx.beginPath(); ctx.roundRect(cx, cy, 95, 75, 12); ctx.fill();
+          ctx.fillStyle = '#3b0764'; ctx.font = 'bold 20px sans-serif'; ctx.fillText('+1', cx + 47, cy + 37);
+          ctx.fillStyle = '#eab308';
+        }
+        ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 24px sans-serif'; ctx.fillText('EXPRESSION: x + 7', 600, 570);
+      }
+      else if (slide.num === 3) {
+        // 4 Cores stacked
+        for (let i = 0; i < 4; i++) {
+          const cy = 200 + i * 95;
+          ctx.fillStyle = '#d97706'; ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.roundRect(140, cy, 400, 75, 18); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#3b0764'; ctx.font = 'bold 28px sans-serif'; ctx.fillText(`Power Core (x)`, 340, cy + 37);
+        }
+
+        ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 80px sans-serif'; ctx.fillText('=', 610, 345);
+
+        // 4x Card
+        ctx.fillStyle = '#4c1d95'; ctx.strokeStyle = '#f5b301'; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.roundRect(720, 230, 300, 280, 28); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fde047'; ctx.font = 'bold 100px sans-serif'; ctx.fillText('4x', 870, 350);
+        ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 20px sans-serif'; ctx.fillText('4 TIMES x', 870, 450);
+
+        ctx.fillStyle = '#fde047'; ctx.font = 'bold 24px sans-serif'; ctx.fillText('x + x + x + x = 4 × x = 4x', 600, 570);
+      }
+      else if (slide.num === 4) {
+        // 3 Cores
+        for (let i = 0; i < 3; i++) {
+          const cy = 230 + i * 100;
+          ctx.fillStyle = '#d97706'; ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.roundRect(140, cy, 360, 80, 18); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#3b0764'; ctx.font = 'bold 28px sans-serif'; ctx.fillText(`Power Core (x)`, 320, cy + 40);
+        }
+
+        ctx.fillStyle = '#f43f5e'; ctx.font = 'bold 70px sans-serif'; ctx.fillText('−2', 590, 345);
+
+        // Red Display
+        ctx.fillStyle = '#881337'; ctx.strokeStyle = '#fda4af'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.roundRect(700, 230, 320, 280, 28); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fde047'; ctx.font = 'bold 80px sans-serif'; ctx.fillText('3x − 2', 860, 350);
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 20px sans-serif'; ctx.fillText('DRAINED POWER TOTAL', 860, 450);
+
+        ctx.fillStyle = '#f43f5e'; ctx.font = 'bold 24px sans-serif'; ctx.fillText('3 MULTIPLIED BY x MINUS 2', 600, 570);
+      }
+      else if (slide.num === 5) {
+        ctx.fillStyle = '#f5b301'; ctx.font = 'bold 120px sans-serif'; ctx.fillText('(', 120, 345);
+
+        ctx.fillStyle = '#1e1b4b'; ctx.strokeStyle = '#a855f7'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.roundRect(180, 240, 360, 240, 24); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 36px sans-serif'; ctx.fillText('Gear Pod 1', 360, 320);
+        ctx.fillStyle = '#fde047'; ctx.font = 'bold 32px sans-serif'; ctx.fillText('x + 3', 360, 390);
+
+        ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 70px sans-serif'; ctx.fillText('+', 590, 345);
+
+        ctx.fillStyle = '#1e1b4b'; ctx.strokeStyle = '#a855f7'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.roundRect(640, 240, 360, 240, 24); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 36px sans-serif'; ctx.fillText('Gear Pod 2', 820, 320);
+        ctx.fillStyle = '#fde047'; ctx.font = 'bold 32px sans-serif'; ctx.fillText('x + 3', 820, 390);
+
+        ctx.fillStyle = '#f5b301'; ctx.font = 'bold 120px sans-serif'; ctx.fillText(')', 1060, 345);
+
+        ctx.fillStyle = '#fde047'; ctx.font = 'bold 24px sans-serif'; ctx.fillText('2 GROUPS OF (x + 3) = 2(x + 3)', 600, 570);
+      }
+      else if (slide.num === 6) {
+        ctx.fillStyle = '#d97706'; ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.roundRect(140, 230, 320, 280, 28); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#3b0764'; ctx.font = 'bold 90px sans-serif'; ctx.fillText('x = 5', 300, 350);
+
+        ctx.fillStyle = '#064e3b'; ctx.strokeStyle = '#34d399'; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.roundRect(520, 210, 520, 320, 28); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 32px sans-serif'; ctx.fillText('Expression: 4x + 7', 780, 270);
+        ctx.fillStyle = '#fde047'; ctx.font = 'bold 32px sans-serif'; ctx.fillText('Substitute: 4 × 5 + 7', 780, 340);
+        ctx.fillStyle = '#34d399'; ctx.font = 'bold 44px sans-serif'; ctx.fillText('CALCULATED TOTAL = 27', 780, 430);
+
+        ctx.fillStyle = '#34d399'; ctx.font = 'bold 24px sans-serif'; ctx.fillText('SUBSTITUTING 5 REVEALS THE EXACT VALUE 27', 600, 570);
+      }
+      else if (slide.num === 7) {
+        ctx.fillStyle = '#1e1b4b'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.roundRect(120, 230, 440, 280, 24); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 50px sans-serif'; ctx.fillText('P = 2(l + b)', 340, 310);
+        ctx.fillStyle = '#fde047'; ctx.font = 'bold 26px sans-serif'; ctx.fillText('l = 8, b = 4  ⇒  P = 24', 340, 410);
+
+        ctx.fillStyle = '#1e1b4b'; ctx.strokeStyle = '#c084fc'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.roundRect(620, 230, 440, 280, 24); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#c084fc'; ctx.font = 'bold 50px sans-serif'; ctx.fillText('3a − 2b', 840, 310);
+        ctx.fillStyle = '#fde047'; ctx.font = 'bold 26px sans-serif'; ctx.fillText('a = 10, b = 3  ⇒  24', 840, 410);
+
+        ctx.fillStyle = '#c084fc'; ctx.font = 'bold 24px sans-serif'; ctx.fillText('SUBSTITUTE EACH VARIABLE CAREFULLY', 600, 570);
+      }
+      else if (slide.num === 8) {
+        ctx.fillStyle = '#4c1d95'; ctx.strokeStyle = '#f5b301'; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.roundRect(300, 210, 600, 320, 30); ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#fde047'; ctx.font = 'bold 80px sans-serif'; ctx.fillText('🏆', 600, 280);
+        ctx.fillStyle = '#fde047'; ctx.font = 'bold 36px sans-serif'; ctx.fillText('SUBSTITUTION MASTER!', 600, 370);
+        ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 22px sans-serif'; ctx.fillText('SUBSTITUTION CITY POWER GRID 100%', 600, 450);
+
+        ctx.fillStyle = '#fde047'; ctx.font = 'bold 26px sans-serif'; ctx.fillText('CONGRATULATIONS ARCHITECT!', 600, 570);
+      }
+
+      ctx.restore();
+
+      // 6. Bottom Banner Pill
+      ctx.save();
+      ctx.fillStyle = '#4c1d95';
+      ctx.strokeStyle = '#f5b301';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(160, 660, 880, 75, 20);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#fde047';
+      ctx.font = 'bold 28px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(slide.formula, 600, 697);
+      ctx.restore();
+
+      document.getElementById('container').appendChild(cvs);
+    }
+
+    slidesData.forEach(drawSlide);
+  </script>
+</body>
+</html>

@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { Sparkles, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { audioManager } from '../../utils/audio';
-import { TileTableStation } from '../simulate/TileTableStation';
-import { BalanceBenchStation } from '../simulate/BalanceBenchStation';
-import { TermSorterStation } from '../simulate/TermSorterStation';
+import { ValueVaultStation } from '../simulate/ValueVaultStation';
+import { FormulaFactoryStation } from '../simulate/FormulaFactoryStation';
+import { TwinVariablesStation } from '../simulate/TwinVariablesStation';
 
 export function SimulateScreen({ onNext, onPhaseComplete }) {
   const [activeStation, setActiveStation] = useState(1);
@@ -32,35 +32,26 @@ export function SimulateScreen({ onNext, onPhaseComplete }) {
   };
 
   const stations = [
-    { id: 1, name: "Station 1: Tile Table", icon: "🧱", desc: "Algebra Tiles" },
-    { id: 2, name: "Station 2: Balance Bench", icon: "⚖️", desc: "Substitution Scale" },
-    { id: 3, name: "Station 3: Term Sorter", icon: "🧩", desc: "Combine Like Terms" },
+    { id: 1, name: "1. Value Vault", icon: "🗝️", desc: "One-step substitution (4x, x+7)" },
+    { id: 2, name: "2. Formula Factory", icon: "🏭", desc: "Formulas P = 2(l+b), C = 5n" },
+    { id: 3, name: "3. Twin Variables", icon: "⚡", desc: "Two-variable substitution (3a − 2b)" },
   ];
 
   return (
     <div className="w-full h-full flex flex-col items-center justify-between p-4 md:p-6 overflow-hidden relative select-none">
-      {/* Floating Ghost Background Numbers/Variables */}
+      {/* Floating Ghost Background Numbers */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden font-heading font-black text-purple-400/10 z-0">
-        <span className="absolute top-12 left-16 text-6xl">54</span>
-        <span className="absolute top-20 left-24 text-7xl">100</span>
-        <span className="absolute top-8 left-1/4 text-5xl">91</span>
-        <span className="absolute top-16 left-[28%] text-3xl">11</span>
-        <span className="absolute top-10 left-[32%] text-4xl">66</span>
-        <span className="absolute top-8 left-1/2 text-5xl">90</span>
-        <span className="absolute top-12 right-[28%] text-4xl">30</span>
-        <span className="absolute top-8 right-[24%] text-3xl">69</span>
-        <span className="absolute top-16 right-1/4 text-7xl">500</span>
-        <span className="absolute top-12 right-12 text-6xl">90</span>
-        <span className="absolute top-28 right-24 text-6xl">347</span>
-        <span className="absolute bottom-36 left-12 text-7xl">200</span>
-        <span className="absolute bottom-28 right-16 text-8xl">999</span>
-        <span className="absolute bottom-44 right-32 text-5xl">123</span>
+        <span className="absolute top-12 left-16 text-6xl">4x</span>
+        <span className="absolute top-20 left-24 text-7xl">C=5n</span>
+        <span className="absolute top-8 left-1/4 text-5xl">3a-2b</span>
+        <span className="absolute bottom-36 left-12 text-7xl">P=2(l+b)</span>
+        <span className="absolute bottom-28 right-16 text-8xl">x=5</span>
         <span className="absolute top-1/3 left-10 text-6xl">x</span>
         <span className="absolute bottom-1/3 left-16 text-5xl">n</span>
         <span className="absolute top-1/2 right-12 text-6xl">a</span>
       </div>
 
-      {/* Main Simulation Modal Card */}
+      {/* Main Simulation Container */}
       <div className="z-10 max-w-5xl w-full bg-[#1b1246]/95 border border-purple-500/40 rounded-3xl p-6 md:p-8 shadow-2xl backdrop-blur-md flex flex-col my-auto relative">
         {/* Top Glow Handle */}
         <div className="w-28 h-2 bg-cyan-400 rounded-full mx-auto shadow-[0_0_15px_rgba(34,211,238,0.9)] mb-3" />
@@ -141,13 +132,13 @@ export function SimulateScreen({ onNext, onPhaseComplete }) {
           {/* Right Column: Active Interactive Station Workspace */}
           <div className="w-full md:w-8/12 bg-[#130932]/90 border border-purple-500/30 rounded-2xl p-5 shadow-inner flex flex-col justify-between min-h-[380px] md:min-h-[440px]">
             {activeStation === 1 && (
-              <TileTableStation onStationComplete={() => handleStationComplete(1)} />
+              <ValueVaultStation onComplete={() => handleStationComplete(1)} />
             )}
             {activeStation === 2 && (
-              <BalanceBenchStation onStationComplete={() => handleStationComplete(2)} />
+              <FormulaFactoryStation onComplete={() => handleStationComplete(2)} />
             )}
             {activeStation === 3 && (
-              <TermSorterStation onStationComplete={() => handleStationComplete(3)} />
+              <TwinVariablesStation onComplete={() => handleStationComplete(3)} />
             )}
           </div>
         </div>
@@ -155,3 +146,4 @@ export function SimulateScreen({ onNext, onPhaseComplete }) {
     </div>
   );
 }
+

@@ -1,8 +1,8 @@
 import { createRNG, getRandomInt, getRandomItem, shuffleArray } from './rng.js';
 
-const NAMES = ["Alex", "Maya", "Leo", "Emma", "Oliver", "Sophia", "Liam", "Ava", "Lucas", "Isla", "Ethan", "Chloe"];
-const ITEMS = ["stickers", "marbles", "erasers", "pencils", "trading cards", "apples", "books", "stamps", "crayons"];
-const VARIABLES = ["x", "n", "a", "y", "p", "m", "k", "b"];
+const NAMES = ["Mika", "Byte", "Leo", "Emma", "Oliver", "Sophia", "Liam", "Ava", "Lucas", "Chloe"];
+const ITEMS = ["power cells", "energy crystals", "microchips", "gears", "circuits", "gadgets", "batteries", "sensors"];
+const VARIABLES = ["x", "n", "a", "y", "p", "k", "b", "m"];
 
 export function generateQuestion(worldId, qIndex, sessionSeed = Date.now()) {
   const seed = sessionSeed + hashString(worldId) * 1000 + qIndex;
@@ -22,156 +22,183 @@ export function generateQuestion(worldId, qIndex, sessionSeed = Date.now()) {
 
   switch (worldId) {
     case "w1": {
-      // Letters as Unknowns
+      // Code Cabin: One-step substitution
       if (qIndex % 2 === 1) {
-        stem = `${name} has a closed box containing a secret number of ${item}, which we represent as ${v}. ${name} puts ${num1} more ${item} on top of the box. Which expression shows the total number of ${item}?`;
-        correctAnswer = `${v} + ${num1}`;
-        distractors = [`${num1}${v}`, `${v} - ${num1}`, `${num1} - ${v}`];
-        explanation = `The unknown amount inside the box is ${v}. Adding ${num1} more gives ${v} + ${num1}.`;
+        const val = getRandomInt(rng, 3, 9);
+        const ans = num1 * val;
+        stem = `Byte's gadget expression is ${num1}${v}. If ${v} = ${val}, what is the evaluated value?`;
+        correctAnswer = `${ans}`;
+        distractors = [`${num1 + val}`, `${ans + num1}`, `${ans - 1}`];
+        explanation = `Substitute ${v} = ${val} into ${num1}${v}. Multiply ${num1} × ${val} = ${ans}.`;
       } else {
-        stem = `${name} has ${v} ${item}. ${name} gives away ${num2} ${item} to a friend. Write an algebraic expression for the number of ${item} ${name} has left.`;
-        correctAnswer = `${v} - ${num2}`;
-        distractors = [`${v} + ${num2}`, `${num2}${v}`, `${num2} - ${v}`];
-        explanation = `Starting with ${v} and taking away ${num2} gives ${v} - ${num2}.`;
+        const val = getRandomInt(rng, 4, 12);
+        const ans = val + num2;
+        stem = `Mika's formula is ${v} + ${num2}. Find the total value when ${v} = ${val}.`;
+        correctAnswer = `${ans}`;
+        distractors = [`${val * num2}`, `${ans + 2}`, `${val - num2}`];
+        explanation = `Substitute ${v} = ${val} into ${v} + ${num2}. Compute ${val} + ${num2} = ${ans}.`;
       }
       break;
     }
 
     case "w2": {
-      // One-Operation Expressions
-      if (qIndex <= 4) {
-        stem = `${name} buys ${num1} packs of ${item}. Each pack contains ${v} ${item}. How do we write the total number of ${item} without a multiplication sign?`;
-        correctAnswer = `${num1}${v}`;
-        distractors = [`${v} + ${num1}`, `${v}/${num1}`, `${num1} + ${v}`];
-        explanation = `In algebra, ${num1} times ${v} is written as ${num1}${v} by omitting the multiplication sign.`;
+      // Robot Workshop: Two-step substitution (+, −)
+      const val = getRandomInt(rng, 3, 8);
+      if (qIndex % 2 === 1) {
+        const ans = num1 * val + num2;
+        stem = `Evaluate the expression ${num1}${v} + ${num2} when ${v} = ${val}.`;
+        correctAnswer = `${ans}`;
+        distractors = [`${num1 * (val + num2)}`, `${num1 + val + num2}`, `${ans - num1}`];
+        explanation = `Substitute ${v} = ${val}: ${num1}(${val}) + ${num2} = ${num1 * val} + ${num2} = ${ans}.`;
       } else {
-        stem = `A container has ${v} liters of juice. ${num2} liters are poured out. What is the remaining amount of juice?`;
-        correctAnswer = `${v} - ${num2}`;
-        distractors = [`${num2} - ${v}`, `${num2}${v}`, `${v} + ${num2}`];
-        explanation = `Subtracting the poured amount ${num2} from total ${v} yields ${v} - ${num2}.`;
+        const subConst = getRandomInt(rng, 1, Math.min(6, num1 * val - 1));
+        const ans = num1 * val - subConst;
+        stem = `Evaluate ${num1}${v} − ${subConst} when ${v} = ${val}.`;
+        correctAnswer = `${ans}`;
+        distractors = [`${num1 * (val - subConst)}`, `${ans + subConst}`, `${num1 + val - subConst}`];
+        explanation = `Substitute ${v} = ${val}: ${num1}(${val}) − ${subConst} = ${num1 * val} − ${subConst} = ${ans}.`;
       }
       break;
     }
 
     case "w3": {
-      // Bracket Bay / Two Operations
-      const mult = num1;
-      const addVal = num2;
+      // Gadget Garage: Multiplication & Division
       if (qIndex % 2 === 1) {
-        stem = `${name} has ${mult} mystery bags of ${item}. Each bag has ${v} ${item} plus ${addVal} bonus ${item}. Write an expression for the total number of ${item}.`;
-        correctAnswer = `${mult}(${v} + ${addVal})`;
-        distractors = [`${mult}${v} + ${addVal}`, `${v} + ${mult * addVal}`, `${mult} + ${v} + ${addVal}`];
-        explanation = `Each bag holds (${v} + ${addVal}). For ${mult} bags, we multiply the whole group: ${mult}(${v} + ${addVal}).`;
+        const val = getRandomInt(rng, 2, 6);
+        const numerator = num1 * val;
+        const ans = num1;
+        stem = `Evaluate the expression ${numerator} / ${v} when ${v} = ${val}.`;
+        correctAnswer = `${ans}`;
+        distractors = [`${numerator - val}`, `${numerator * val}`, `${ans + 2}`];
+        explanation = `Substitute ${v} = ${val}: ${numerator} ÷ ${val} = ${ans}.`;
       } else {
-        stem = `Express '${mult} times the quantity of ${v} minus ${addVal}' in algebraic form.`;
-        correctAnswer = `${mult}(${v} - ${addVal})`;
-        distractors = [`${mult}${v} - ${addVal}`, `${v} - ${mult * addVal}`, `${mult} - ${v}`];
-        explanation = `'Quantity of ${v} minus ${addVal}' means (${v} - ${addVal}). Multiplying by ${mult} gives ${mult}(${v} - ${addVal}).`;
+        const divisor = 2;
+        const val = getRandomInt(rng, 2, 6) * 2; // ensure even number
+        const ans = (num1 * val) / divisor;
+        stem = `Evaluate ${num1}${v} / ${divisor} when ${v} = ${val}.`;
+        correctAnswer = `${ans}`;
+        distractors = [`${num1 * val}`, `${ans + divisor}`, `${num1 + val}`];
+        explanation = `Substitute ${v} = ${val}: (${num1} × ${val}) ÷ ${divisor} = ${num1 * val} ÷ ${divisor} = ${ans}.`;
       }
       break;
     }
 
     case "w4": {
-      // Coefficient Cove
-      stem = `What is the coefficient of ${v} in the expression ${num1}${v} + ${num2}?`;
-      correctAnswer = `${num1}`;
-      distractors = [`${num2}`, `${v}`, `${num1 + num2}`];
-      explanation = `The coefficient is the numerical factor multiplying the variable ${v}, which is ${num1}.`;
+      // Bracket Bay: Brackets & Order of Operations
+      const val = getRandomInt(rng, 2, 7);
+      const mult = num1;
+      const insideAdd = num2;
+      const ans = mult * (val + insideAdd);
+      stem = `Byte configures the bracket expression ${mult}(${v} + ${insideAdd}). Find the total when ${v} = ${val}.`;
+      correctAnswer = `${ans}`;
+      distractors = [`${mult * val + insideAdd}`, `${mult + val + insideAdd}`, `${ans - mult}`];
+      explanation = `First evaluate inside brackets (${val} + ${insideAdd} = ${val + insideAdd}). Then multiply by ${mult}: ${mult} × ${val + insideAdd} = ${ans}.`;
       break;
     }
 
     case "w5": {
-      // Substitution Station
-      const val = getRandomInt(rng, 2, 7);
-      const coeff = num1;
-      const constVal = num2;
-      const evaluated = coeff * val + constVal;
-      stem = `Evaluate the expression ${coeff}${v} + ${constVal} when ${v} = ${val}.`;
-      correctAnswer = `${evaluated}`;
-      distractors = [`${coeff * val}`, `${coeff + val + constVal}`, `${evaluated + getRandomInt(rng, 1, 3)}`];
-      explanation = `Substitute ${v} = ${val}: ${coeff}(${val}) + ${constVal} = ${coeff * val} + ${constVal} = ${evaluated}.`;
-      break;
-    }
-
-    case "w6": {
-      // Like Terms Lagoon
-      const coeffA = num1;
-      const coeffB = num2;
-      const constA = num3;
-      const totalCoeff = coeffA + coeffB;
-      stem = `Simplify by combining like terms: ${coeffA}${v} + ${constA} + ${coeffB}${v}.`;
-      correctAnswer = `${totalCoeff}${v} + ${constA}`;
-      distractors = [`${totalCoeff + constA}${v}`, `${coeffA}${v} + ${coeffB + constA}`, `${coeffA * coeffB}${v} + ${constA}`];
-      explanation = `Combine like terms ${coeffA}${v} + ${coeffB}${v} = ${totalCoeff}${v}. The constant ${constA} remains unchanged: ${totalCoeff}${v} + ${constA}.`;
-      break;
-    }
-
-    case "w7": {
-      // Fraction Field
+      // Formula Falls: Real-world formulas
       if (qIndex % 2 === 1) {
-        stem = `${name} divides ${v} chocolates equally among ${num1} friends. Which expression represents each friend's share?`;
-        correctAnswer = `${v}/${num1}`;
-        distractors = [`${num1}/${v}`, `${num1}${v}`, `${v} - ${num1}`];
-        explanation = `Dividing ${v} by ${num1} is written in fractional notation as ${v}/${num1}.`;
+        const l = getRandomInt(rng, 5, 12);
+        const b = getRandomInt(rng, 3, 8);
+        const ans = 2 * (l + b);
+        stem = `The perimeter formula for a circuit panel is P = 2(l + b). If length l = ${l} cm and width b = ${b} cm, calculate P.`;
+        correctAnswer = `${ans} cm`;
+        distractors = [`${l + b} cm`, `${2 * l + b} cm`, `${l * b} cm`];
+        explanation = `Substitute l = ${l} and b = ${b}: P = 2(${l} + ${b}) = 2(${l + b}) = ${ans} cm.`;
       } else {
-        stem = `Write 'the quantity ${v} plus ${num2}, divided by ${num1}' as an algebraic fraction.`;
-        correctAnswer = `(${v} + ${num2})/${num1}`;
-        distractors = [`${v} + ${num2}/${num1}`, `${num1}/(${v} + ${num2})`, `${num1}${v} + ${num2}`];
-        explanation = `The quantity (${v} + ${num2}) is placed in the numerator: (${v} + ${num2})/${num1}.`;
+        const nVal = getRandomInt(rng, 4, 10);
+        const costPerUnit = 5;
+        const baseFee = 3;
+        const ans = costPerUnit * nVal + baseFee;
+        stem = `The cost formula for ${nVal} gadget parts is C = ${costPerUnit}n + ${baseFee}. If n = ${nVal}, find the total cost C in energy coins.`;
+        correctAnswer = `${ans}`;
+        distractors = [`${costPerUnit * nVal}`, `${costPerUnit + nVal + baseFee}`, `${ans - baseFee}`];
+        explanation = `Substitute n = ${nVal}: C = ${costPerUnit}(${nVal}) + ${baseFee} = ${costPerUnit * nVal} + ${baseFee} = ${ans}.`;
       }
       break;
     }
 
+    case "w6": {
+      // Twin Towers: Two-variable substitution
+      const aVal = getRandomInt(rng, 4, 8);
+      const bVal = getRandomInt(rng, 2, 5);
+      const ans = 3 * aVal - 2 * bVal;
+      if (ans > 0) {
+        stem = `Evaluate 3a − 2b when a = ${aVal} and b = ${bVal}.`;
+        correctAnswer = `${ans}`;
+        distractors = [`${3 * aVal + 2 * bVal}`, `${3 * bVal - 2 * aVal}`, `${ans + 3}`];
+        explanation = `Substitute a = ${aVal} and b = ${bVal}: 3(${aVal}) − 2(${bVal}) = ${3 * aVal} − ${2 * bVal} = ${ans}.`;
+      } else {
+        const sumAns = 2 * aVal + 3 * bVal;
+        stem = `Evaluate 2x + 3y when x = ${aVal} and y = ${bVal}.`;
+        correctAnswer = `${sumAns}`;
+        distractors = [`${2 * aVal * 3 * bVal}`, `${2 + aVal + 3 + bVal}`, `${sumAns - 2}`];
+        explanation = `Substitute x = ${aVal} and y = ${bVal}: 2(${aVal}) + 3(${bVal}) = ${2 * aVal} + ${3 * bVal} = ${sumAns}.`;
+      }
+      break;
+    }
+
+    case "w7": {
+      // Puzzle Peak: Word problems requiring substitution
+      const perItem = num1;
+      const count = getRandomInt(rng, 3, 9);
+      const bonus = num2 * 2;
+      const ans = perItem * count + bonus;
+      stem = `${name} charges $${perItem} for each gadget repaired, plus a fixed setup fee of $${bonus}. If ${name} repairs ${count} gadgets (${v} = ${count}), what is the total charge in dollars?`;
+      correctAnswer = `$${ans}`;
+      distractors = [`$${perItem * count}`, `$${perItem + count + bonus}`, `$${ans - bonus}`];
+      explanation = `Using formula Total = ${perItem}${v} + ${bonus}: Substitute ${v} = ${count} → ${perItem}(${count}) + ${bonus} = ${perItem * count} + ${bonus} = $${ans}.`;
+      break;
+    }
+
     case "w8": {
-      // Word Problem Woods
-      const pricePerItem = num1;
-      const bonusMoney = num2 * 5;
-      stem = `${name} earns $${pricePerItem} for every car washed. ${name} also receives a $${bonusMoney} tip from their neighbor. If ${name} washes ${v} cars, write an expression for total earnings in dollars.`;
-      correctAnswer = `${pricePerItem}${v} + ${bonusMoney}`;
-      distractors = [`${pricePerItem + bonusMoney}${v}`, `${v} + ${pricePerItem * bonusMoney}`, `${pricePerItem}(${v} + ${bonusMoney})`];
-      explanation = `Earning $${pricePerItem} per car gives ${pricePerItem}${v}. Adding the $${bonusMoney} tip gives ${pricePerItem}${v} + ${bonusMoney}.`;
+      // Mixed Meadow: Mixed operations
+      const val = getRandomInt(rng, 3, 7);
+      const mult1 = num1;
+      const mult2 = num2;
+      const ans = (mult1 + mult2) * val;
+      stem = `Evaluate ${mult1}${v} + ${mult2}${v} when ${v} = ${val}.`;
+      correctAnswer = `${ans}`;
+      distractors = [`${mult1 * val + mult2}`, `${(mult1 + mult2) + val}`, `${ans - val}`];
+      explanation = `Method 1: Combine like terms (${mult1} + ${mult2})${v} = ${mult1 + mult2}${v}. Substitute ${v} = ${val}: ${mult1 + mult2} × ${val} = ${ans}.`;
       break;
     }
 
     case "w9": {
-      // Mixed Market
-      const c1 = num1;
-      const c2 = num2;
-      const val = getRandomInt(rng, 2, 5);
-      const totalCoeff = c1 + c2;
-      const evaluated = totalCoeff * val;
-      stem = `First simplify ${c1}${v} + ${c2}${v}, then evaluate the simplified expression when ${v} = ${val}. What is the final value?`;
-      correctAnswer = `${evaluated}`;
-      distractors = [`${totalCoeff + val}`, `${c1 * val}`, `${evaluated + getRandomInt(rng, 2, 4)}`];
-      explanation = `Simplifying ${c1}${v} + ${c2}${v} gives ${totalCoeff}${v}. Substituting ${v} = ${val} yields ${totalCoeff} × ${val} = ${evaluated}.`;
+      // Speed Station: Rapid substitution
+      const val = getRandomInt(rng, 2, 10);
+      const ans = num1 * val + 1;
+      stem = `Rapid Fire: Find ${num1}${v} + 1 when ${v} = ${val}.`;
+      correctAnswer = `${ans}`;
+      distractors = [`${num1 * val}`, `${num1 + val + 1}`, `${ans + num1}`];
+      explanation = `${num1}(${val}) + 1 = ${num1 * val} + 1 = ${ans}.`;
       break;
     }
 
     case "w10": {
-      // Challenge Castle (Multi-step PSLE style)
-      const multiplier = num1;
-      const insideAdd = num2;
-      const subVal = getRandomInt(rng, 2, 6);
-      const step1 = multiplier * (subVal + insideAdd);
-      stem = `Challenge Gate: Evaluate the two-operation expression ${multiplier}(${v} + ${insideAdd}) when ${v} = ${subVal}.`;
-      correctAnswer = `${step1}`;
-      distractors = [`${multiplier * subVal + insideAdd}`, `${subVal + insideAdd * multiplier}`, `${step1 + 5}`];
-      explanation = `First compute inside brackets: (${subVal} + ${insideAdd}) = ${subVal + insideAdd}. Then multiply by ${multiplier}: ${multiplier} × ${subVal + insideAdd} = ${step1}.`;
+      // Mastery Mountain: Boss round multi-step
+      const aVal = getRandomInt(rng, 3, 6);
+      const bVal = getRandomInt(rng, 2, 5);
+      const ans = 4 * (aVal + bVal) - 3;
+      stem = `Mastery Challenge: Evaluate 4(a + b) − 3 when a = ${aVal} and b = ${bVal}.`;
+      correctAnswer = `${ans}`;
+      distractors = [`${4 * aVal + bVal - 3}`, `${4 * (aVal + bVal)}`, `${ans + 5}`];
+      explanation = `Step 1: Compute inside brackets (a + b) = ${aVal} + ${bVal} = ${aVal + bVal}. Step 2: Multiply by 4 → 4 × ${aVal + bVal} = ${4 * (aVal + bVal)}. Step 3: Subtract 3 → ${4 * (aVal + bVal)} − 3 = ${ans}.`;
       break;
     }
 
     default:
-      stem = `What is the simplified form of ${v} + ${v}?`;
-      correctAnswer = `2${v}`;
-      distractors = [`${v}^2`, `2 + ${v}`, `${v}`];
-      explanation = `${v} + ${v} = 2${v}.`;
+      stem = `Evaluate ${v} + 5 when ${v} = 7.`;
+      correctAnswer = `12`;
+      distractors = [`35`, `7`, `13`];
+      explanation = `7 + 5 = 12.`;
   }
 
   // Ensure options are distinct
   const rawOptions = [correctAnswer, ...distractors];
   const uniqueOptions = Array.from(new Set(rawOptions));
 
-  // If set shrank due to duplicate generator values, push fallback options
   let fallbackCount = 1;
   while (uniqueOptions.length < 4) {
     uniqueOptions.push(`${correctAnswer} + ${fallbackCount++}`);
@@ -199,3 +226,4 @@ function hashString(str) {
   }
   return Math.abs(hash);
 }
+

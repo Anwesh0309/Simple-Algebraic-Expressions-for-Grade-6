@@ -8,80 +8,80 @@ export function StoryScreen({ onNext }) {
   const slides = [
     {
       id: 1,
-      title: "Maya's Sticker Stall",
-      paragraph: "Maya and her brother Alex are setting up a sticker stall for the school fair. Maya brings a mystery box filled with stickers. Since we don't know how many stickers are inside, we call this unknown quantity 'x'!",
-      quote: "How can we describe a secret quantity without knowing its exact number?",
-      mascot: "In math, a letter like 'x' is just a placeholder for any secret number!",
+      title: "Mika's Mystery Energy Box",
+      paragraph: "Mika the inventor and her robot assistant Byte are opening their gadget workshop in Substitution City! Byte holds a power unit box marked 'x'. Since we don't know the exact charge inside yet, 'x' stands for the unknown value!",
+      quote: "Replacing a variable letter with a real number is called substitution!",
+      mascot: "In algebra, a letter like 'x' is just waiting to be given a real value!",
       audioId: "story_slide1_text",
       quoteAudioId: "story_slide1_quote",
-      imgSrc: "/images/story/slide1.png"
+      imgSrc: "/images/story/slide1.jpg"
     },
     {
       id: 2,
-      title: "Adding Loose Stickers ➕",
-      paragraph: "Alex puts 3 extra shiny stickers on top of Maya's mystery box. Now, the total number of stickers is the unknown quantity 'x' plus 3. We write this expression as x + 3!",
-      quote: "When we add to an unknown number, we write x plus 3!",
-      mascot: "Notice how we don't need the exact total yet! The expression x + 3 tells the story.",
+      title: "Adding Power Cells ➕",
+      paragraph: "Mika plugs in 7 extra energy units to Byte's power unit 'x'. The new formula for total energy is x + 7. When Byte's power unit equals 5, we substitute x = 5 to get 5 + 7 = 12 energy units!",
+      quote: "Substitute x = 5 into x + 7 to find 12 energy units!",
+      mascot: "Just swap the letter 'x' with 5 and add!",
       audioId: "story_slide2_text",
       quoteAudioId: "story_slide2_quote",
       imgSrc: "/images/story/slide2.png"
     },
     {
       id: 3,
-      title: "Multiple Mystery Boxes 📦📦",
-      paragraph: "Later, their friend Leo brings 2 identical mystery boxes of stickers! Each box holds 'x' stickers. Together, 2 mystery boxes give us x + x, which we write simply as 2x!",
-      quote: "Instead of writing x + x, mathematicians multiply and write 2x!",
-      mascot: "When a number sits right next to a variable like 2x, it means 2 times x!",
+      title: "Multiple Power Cores 🔋🔋",
+      paragraph: "Byte stacks 4 identical energy cells together. The expression is 4x, which means 4 times x! If each cell holds x = 6 energy units, we substitute x = 6 to get 4 times 6 = 24 energy units!",
+      quote: "4x means 4 times x! When x = 6, 4 times 6 equals 24!",
+      mascot: "Remember, a number next to a letter means multiplication!",
       audioId: "story_slide3_text",
       quoteAudioId: "story_slide3_quote",
       imgSrc: "/images/story/slide3.png"
     },
     {
       id: 4,
-      title: "Subtracting from the Stall ➖",
-      paragraph: "Leo sells 1 sticker from his 3 mystery boxes. He started with 3x stickers and sold 1. So the remaining total is 3x - 1!",
-      quote: "Subtracting from a group of unknowns gives us 3x minus 1!",
-      mascot: "Awesome! Now you can subtract quantities from variable groups!",
+      title: "Subtracting Energy ➖",
+      paragraph: "Mika builds a two-step laser gadget using the formula 3x − 2. When the core crystal x = 4, we substitute x = 4 into 3x − 2. First multiply 3 times 4 = 12, then subtract 2 to get 10 energy units!",
+      quote: "For 3x − 2 with x = 4, multiply first: 3 times 4 = 12, then subtract 2 = 10!",
+      mascot: "Always follow the order of operations: multiply before subtracting!",
       audioId: "story_slide4_text",
       quoteAudioId: "story_slide4_quote",
       imgSrc: "/images/story/slide4.png"
     },
     {
       id: 5,
-      title: "Grouping with Brackets 🎒",
-      paragraph: "Emma arrives with 2 bags. Each bag has 1 mystery box of 'x' stickers and 1 loose bonus sticker inside. So each bag has (x + 1) stickers. For 2 bags, we write 2 times (x + 1) or 2(x + 1)!",
-      quote: "Brackets help us group terms together before multiplying!",
-      mascot: "Brackets show that the multiplier applies to everything inside the group!",
+      title: "Bracketed Gear Groups ⚙️",
+      paragraph: "Byte configures a bracketed gear system formula: 2 times the quantity x + 3, written as 2(x + 3). If gear size x = 5, we solve inside the brackets first: 5 + 3 = 8, then multiply by 2 to get 16 RPM!",
+      quote: "In 2(x + 3), calculate the brackets (5 + 3 = 8) first, then multiply by 2 to get 16!",
+      mascot: "Brackets always take priority before multiplying!",
       audioId: "story_slide5_text",
       quoteAudioId: "story_slide5_quote",
       imgSrc: "/images/story/slide5.png"
     },
     {
       id: 6,
-      title: "The Grand Unboxing 🔓",
-      paragraph: "Now comes the grand reveal! Maya opens her mystery box and counts 8 stickers inside. That means x equals 8! Let's substitute x = 8 into Alex's expression 2x + 3. 2 times 8 plus 3 equals 19 stickers!",
-      quote: "Substituting a known number for a variable lets us evaluate the exact value!",
-      mascot: "Replacing a letter with its numeric value is called substitution!",
+      title: "Perimeter Formulas 📏",
+      paragraph: "Mika designs a rectangular circuit board using the real-world perimeter formula P = 2(l + b). If length l = 8 cm and width b = 4 cm, we substitute both values: P = 2(8 + 4) = 2 times 12 = 24 cm!",
+      quote: "Substitute length l = 8 and width b = 4 into P = 2(l + b) to get 24 cm!",
+      mascot: "Formulas are just recipes waiting for numbers to be plugged in!",
       audioId: "story_slide6_text",
       quoteAudioId: "story_slide6_quote",
       imgSrc: "/images/story/slide6.png"
     },
     {
       id: 7,
-      title: "Combining Like Terms 🧹",
-      paragraph: "At the end of the day, Alex has 3x stickers and Maya has 2x stickers. When we combine like terms, 3x plus 2x simplifies to 5x stickers in total!",
-      quote: "We can add or subtract like terms because they share the exact same variable!",
-      mascot: "Just like combining 3 apples and 2 apples into 5 apples, 3x plus 2x equals 5x!",
+      title: "Twin Variables 🏙️",
+      paragraph: "Byte balances a twin-variable power grid with formula 3a − 2b. If solar array a = 5 and wind generator b = 2, we substitute both variables: 3 times 5 minus 2 times 2 = 15 minus 4 = 11 power units!",
+      quote: "Substitute a = 5 and b = 2 into 3a − 2b: 15 minus 4 = 11!",
+      mascot: "When an expression has two variables, substitute each letter with its own value!",
       audioId: "story_slide7_text",
       quoteAudioId: "story_slide7_quote",
       imgSrc: "/images/story/slide7.png"
     },
     {
       id: 8,
-      title: "Master of Expressions! 🎓",
-      paragraph: "Congratulations! You have mastered the basics of algebraic expressions. You know how to use letters as unknowns, form expressions, evaluate values, and combine like terms!",
-      quote: "You are now an official Algebra Quest Explorer!",
-      mascot: "Head to the Simulation Station to test your hands-on tile skills!",
+      title: "Substitution Master! 🏆",
+      paragraph: "Fantastic job! Substitution City's power grid is fully activated thanks to your substitution skills! You're ready to test your hands-on skills in the Simulation Stations and conquer the Practice Worlds!",
+      quote: "You are now an official Substitution Master!",
+      mascot: "Head to the Simulation Station to test your hands-on skills!",
       audioId: "story_slide8_text",
       quoteAudioId: "story_slide8_quote",
       imgSrc: "/images/story/slide8.png"
@@ -111,25 +111,12 @@ export function StoryScreen({ onNext }) {
 
   return (
     <div className="w-full h-full flex flex-col items-center justify-between p-4 md:p-6 overflow-hidden relative select-none">
-      {/* Floating Ghost Background Numbers/Variables */}
+      {/* Floating Ghost Background Numbers */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden font-heading font-black text-purple-400/10 z-0">
-        <span className="absolute top-12 left-16 text-6xl">54</span>
-        <span className="absolute top-20 left-24 text-7xl">100</span>
-        <span className="absolute top-8 left-1/4 text-5xl">91</span>
-        <span className="absolute top-16 left-[28%] text-3xl">11</span>
-        <span className="absolute top-10 left-[32%] text-4xl">66</span>
-        <span className="absolute top-8 left-1/2 text-5xl">90</span>
-        <span className="absolute top-12 right-[28%] text-4xl">30</span>
-        <span className="absolute top-8 right-[24%] text-3xl">69</span>
-        <span className="absolute top-16 right-1/4 text-7xl">500</span>
-        <span className="absolute top-12 right-12 text-6xl">90</span>
-        <span className="absolute top-28 right-24 text-6xl">347</span>
-        <span className="absolute bottom-36 left-12 text-7xl">200</span>
-        <span className="absolute bottom-28 right-16 text-8xl">999</span>
-        <span className="absolute bottom-44 right-32 text-5xl">123</span>
-        <span className="absolute top-1/3 left-10 text-6xl">x</span>
-        <span className="absolute bottom-1/3 left-16 text-5xl">n</span>
-        <span className="absolute top-1/2 right-12 text-6xl">a</span>
+        <span className="absolute top-12 left-16 text-6xl">4x</span>
+        <span className="absolute top-20 left-24 text-7xl">x=5</span>
+        <span className="absolute top-8 left-1/4 text-5xl">2(x+3)</span>
+        <span className="absolute bottom-36 left-12 text-7xl">3a-2b</span>
       </div>
 
       {/* Top Slide Progress Bar */}
@@ -180,8 +167,8 @@ export function StoryScreen({ onNext }) {
 
           {/* Mascot Line */}
           <div className="flex items-center gap-3.5 bg-white text-slate-900 px-5 py-3 rounded-full shadow-lg border border-slate-100">
-            <div className="w-10 h-10 rounded-full bg-amber-400 border border-amber-300 flex items-center justify-center text-xl shrink-0">
-              🦊
+            <div className="w-10 h-10 rounded-full bg-cyan-500 border border-cyan-300 flex items-center justify-center text-xl shrink-0">
+              🤖
             </div>
             <p className="font-heading font-black text-sm sm:text-base md:text-lg text-slate-900 leading-snug">
               {slide.mascot}
@@ -190,7 +177,7 @@ export function StoryScreen({ onNext }) {
         </div>
       </div>
 
-      {/* Pagination & Controls Footer (Touching / Docked to Bottom of Slide Card) */}
+      {/* Pagination & Controls Footer */}
       <div className="z-20 w-full max-w-5xl flex items-center justify-between -mt-6 mb-2 px-2">
         {/* Back Button */}
         <button
@@ -229,3 +216,4 @@ export function StoryScreen({ onNext }) {
     </div>
   );
 }
+

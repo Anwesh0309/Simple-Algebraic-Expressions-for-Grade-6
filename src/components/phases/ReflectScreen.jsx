@@ -131,12 +131,12 @@ export function ReflectScreen({ storeState, onSetReflectionText, onResetLesson }
         {/* Bottom Reflection Prompt Section */}
         <div className="w-full flex flex-col gap-2.5">
           <h3 className="font-heading font-black text-lg sm:text-xl md:text-2xl text-white text-center leading-snug">
-            What did you learn about algebraic expressions? Explain it to Leo with an example!
+            What did you learn about substituting values into algebraic expressions and formulas? Explain it to Byte with an example!
           </h3>
 
           <div className="flex items-start gap-4 w-full">
             {/* Robot Mascot Frame */}
-            <div className="w-16 h-16 rounded-2xl bg-purple-950 border border-purple-400/40 flex items-center justify-center text-4xl shrink-0 mt-1 shadow-md">
+            <div className="w-16 h-16 rounded-2xl bg-purple-950 border border-cyan-400/40 flex items-center justify-center text-4xl shrink-0 mt-1 shadow-md">
               🤖
             </div>
 
@@ -145,7 +145,7 @@ export function ReflectScreen({ storeState, onSetReflectionText, onResetLesson }
               <textarea
                 value={reflectionInput}
                 onChange={(e) => setReflectionInput(e.target.value)}
-                placeholder="Dear Leo, algebraic expressions are when we..."
+                placeholder="Dear Byte, when we substitute a value into 4x or P = 2(l+b), we replace the variable with the number..."
                 className="w-full bg-[#130b36]/90 border border-purple-500/30 rounded-2xl p-4 text-white font-body font-bold text-base sm:text-lg focus:outline-none focus:border-cyan-400 min-h-[110px] resize-none shadow-inner"
               />
               <span className="text-xs sm:text-sm font-heading font-black text-purple-300/80 text-right mt-1">
