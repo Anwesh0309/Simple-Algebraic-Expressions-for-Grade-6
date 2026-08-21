@@ -1,0 +1,82 @@
+[
+  {
+    "id": "w1",
+    "title": "1. Variable Valley",
+    "icon": "🔤",
+    "range": [1, 10],
+    "concept": "Letters as Unknowns",
+    "description": "Understand how letters represent secret or changing quantities."
+  },
+  {
+    "id": "w2",
+    "title": "2. Term Town",
+    "icon": "🏘️",
+    "range": [11, 20],
+    "concept": "One-Operation Expressions",
+    "description": "Form simple addition, subtraction, and multiplication expressions."
+  },
+  {
+    "id": "w3",
+    "title": "3. Bracket Bay",
+    "icon": "🌊",
+    "range": [21, 30],
+    "concept": "Grouping & Two Operations",
+    "description": "Form expressions like 2x + 3 and 3(a + 1)."
+  },
+  {
+    "id": "w4",
+    "title": "4. Coefficient Cove",
+    "icon": "🏝️",
+    "range": [31, 40],
+    "concept": "Multiples of Unknowns",
+    "description": "Master coefficients like 4n, 5x, and 7a without multiplication signs."
+  },
+  {
+    "id": "w5",
+    "title": "5. Substitution Station",
+    "icon": "🚉",
+    "range": [41, 50],
+    "concept": "Evaluating Expressions",
+    "description": "Substitute numeric values for letters and compute final totals."
+  },
+  {
+    "id": "w6",
+    "title": "6. Like Terms Lagoon",
+    "icon": "🌴",
+    "range": [51, 60],
+    "concept": "Simplifying Like Terms",
+    "description": "Combine like terms to tidy up long expressions."
+  },
+  {
+    "id": "w7",
+    "title": "7. Fraction Field",
+    "icon": "🌾",
+    "range": [61, 70],
+    "concept": "Division & Fraction Form",
+    "description": "Express division as fractions like n/2 and (x + 4)/3."
+  },
+  {
+    "id": "w8",
+    "title": "8. Word Problem Woods",
+    "icon": "🌲",
+    "range": [71, 80],
+    "concept": "Real-World Contexts",
+    "description": "Translate everyday story problems into algebraic expressions."
+  },
+  {
+    "id": "w9",
+    "title": "9. Mixed Market",
+    "icon": "🧺",
+    "range": [81, 90],
+    "concept": "Mixed Skills",
+    "description": "Combine forming, simplifying, and evaluating in mixed scenarios."
+  },
+  {
+    "id": "w10",
+    "title": "10. Challenge Castle",
+    "icon": "🏰",
+    "range": [91, 100],
+    "concept": "Mastery Gate",
+    "description": "Solve multi-step, advanced PSLE-style algebraic challenges!"
+  }
+]
