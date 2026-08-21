@@ -15,11 +15,7 @@ class AudioManager {
       this.stop();
     } else {
       if (this.lastPlayedPhrase) {
-        if (this.lastPlayedPhrase.includes(' ') || !AUDIO_MAP[this.lastPlayedPhrase]) {
-          this.speakText(this.lastPlayedPhrase);
-        } else {
-          this.playPhrase(this.lastPlayedPhrase);
-        }
+        this.playPhrase(this.lastPlayedPhrase);
       }
     }
     this.notifySubscribers();
@@ -36,11 +32,6 @@ class AudioManager {
   }
 
   stop() {
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      try {
-        window.speechSynthesis.cancel();
-      } catch (e) {}
-    }
     if (this.currentAudio) {
       try {
         this.currentAudio.pause();
@@ -48,39 +39,6 @@ class AudioManager {
         this.currentAudio.src = '';
       } catch (e) {}
       this.currentAudio = null;
-    }
-  }
-
-  speakText(text) {
-    if (!text) return;
-    this.lastPlayedPhrase = text;
-    this.stop();
-
-    if (this.isMuted) return;
-
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      try {
-        window.speechSynthesis.cancel();
-        // Clean math symbols for natural speech output
-        const readableText = text
-          .replace(/−/g, ' minus ')
-          .replace(/\+/g, ' plus ')
-          .replace(/×/g, ' times ')
-          .replace(/\//g, ' divided by ')
-          .replace(/=/g, ' equals ');
-
-        const utterance = new SpeechSynthesisUtterance(readableText);
-        utterance.rate = 0.92;
-        utterance.pitch = 1.0;
-
-        const voices = window.speechSynthesis.getVoices();
-        const engVoice = voices.find((v) => v.lang && v.lang.startsWith('en'));
-        if (engVoice) utterance.voice = engVoice;
-
-        window.speechSynthesis.speak(utterance);
-      } catch (e) {
-        console.warn('Speech synthesis failed:', e);
-      }
     }
   }
 
@@ -96,43 +54,30 @@ class AudioManager {
     let audioUrl = null;
     if (typeof AUDIO_MAP !== 'undefined' && AUDIO_MAP[phraseIdOrText]) {
       audioUrl = AUDIO_MAP[phraseIdOrText];
-    } else if (!phraseIdOrText.includes(' ') && phraseIdOrText.includes('_')) {
+    } else {
       audioUrl = `/assets/audio/${phraseIdOrText}.mp3`;
     }
 
-    if (audioUrl) {
-      try {
-        const audio = new Audio(audioUrl);
-        this.currentAudio = audio;
-        const playPromise = audio.play();
-        if (playPromise !== undefined) {
-          playPromise.catch((err) => {
-            console.warn('Audio playback interrupted, falling back to speech:', err.message);
-            if (phraseIdOrText.includes(' ')) {
-              this.speakText(phraseIdOrText);
-            }
-          });
-        }
-        audio.onended = () => {
-          if (this.currentAudio === audio) {
-            this.currentAudio = null;
-          }
-        };
-        return audio;
-      } catch (e) {
-        console.warn('Audio creation failed:', e);
-        if (phraseIdOrText.includes(' ')) {
-          this.speakText(phraseIdOrText);
-        }
-        return null;
+    try {
+      const audio = new Audio(audioUrl);
+      this.currentAudio = audio;
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise.catch((err) => {
+          console.warn("Audio playback interrupted or blocked by browser:", err.message);
+        });
       }
-    } else {
-      // Direct text fallback
-      this.speakText(phraseIdOrText);
+      audio.onended = () => {
+        if (this.currentAudio === audio) {
+          this.currentAudio = null;
+        }
+      };
+      return audio;
+    } catch (e) {
+      console.warn("Audio creation failed:", e);
       return null;
     }
   }
 }
 
 export const audioManager = new AudioManager();
-

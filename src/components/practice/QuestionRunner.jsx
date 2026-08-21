@@ -28,13 +28,13 @@ export function QuestionRunner({
   const worldTitleClean = activeWorld.title.replace(/^\d+\.\s*/, '');
 
   useEffect(() => {
-    // Generate question
+    // Generate deterministic question matching pre-generated ElevenLabs audio
     const q = generateQuestion(worldId, qIndex, DETERMINISTIC_PRACTICE_SEED);
     setCurrentQuestion(q);
     setSelectedOption(null);
     setShowFeedback(false);
 
-    // Play ElevenLabs pre-rendered narration MP3 (Voice ID: Xb7hH8MSUJpSbSDYk0k2)
+    // Play question audio narration
     const phraseId = `${worldId}_q${qIndex}`;
     audioManager.playPhrase(phraseId);
 

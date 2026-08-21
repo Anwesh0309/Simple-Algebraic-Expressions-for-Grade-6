@@ -1,82 +1,82 @@
 [
   {
     "id": "w1",
-    "title": "1. Code Cabin",
-    "icon": "🛖",
+    "title": "1. Variable Valley",
+    "icon": "🔤",
     "range": [1, 10],
-    "concept": "One-Step Substitution",
-    "description": "Evaluate simple expressions like 4x and x + 7 with a single variable."
+    "concept": "Letters as Unknowns",
+    "description": "Understand how letters represent secret or changing quantities."
   },
   {
     "id": "w2",
-    "title": "2. Robot Workshop",
-    "icon": "🤖",
+    "title": "2. Term Town",
+    "icon": "🏘️",
     "range": [11, 20],
-    "concept": "Two-Step Substitution (+, −)",
-    "description": "Evaluate two-step expressions like 3x + 5 and 4x − 2."
+    "concept": "One-Operation Expressions",
+    "description": "Form simple addition, subtraction, and multiplication expressions."
   },
   {
     "id": "w3",
-    "title": "3. Gadget Garage",
-    "icon": "🔧",
+    "title": "3. Bracket Bay",
+    "icon": "🌊",
     "range": [21, 30],
-    "concept": "Multiplication & Division",
-    "description": "Substitute values into products and quotients like 20/x and 5x/2."
+    "concept": "Grouping & Two Operations",
+    "description": "Form expressions like 2x + 3 and 3(a + 1)."
   },
   {
     "id": "w4",
-    "title": "4. Bracket Bay",
-    "icon": "🌊",
+    "title": "4. Coefficient Cove",
+    "icon": "🏝️",
     "range": [31, 40],
-    "concept": "Brackets & Order of Ops",
-    "description": "Evaluate bracketed expressions like 2(x + 3) and 3(10 − x)."
+    "concept": "Multiples of Unknowns",
+    "description": "Master coefficients like 4n, 5x, and 7a without multiplication signs."
   },
   {
     "id": "w5",
-    "title": "5. Formula Falls",
-    "icon": "🌊",
+    "title": "5. Substitution Station",
+    "icon": "🚉",
     "range": [41, 50],
-    "concept": "Real-World Formulas",
-    "description": "Substitute values into perimeter P = 2(l + b), cost C = 5n, and area."
+    "concept": "Evaluating Expressions",
+    "description": "Substitute numeric values for letters and compute final totals."
   },
   {
     "id": "w6",
-    "title": "6. Twin Towers",
-    "icon": "🏙️",
+    "title": "6. Like Terms Lagoon",
+    "icon": "🌴",
     "range": [51, 60],
-    "concept": "Two-Variable Substitution",
-    "description": "Substitute two variables into expressions like 3a − 2b and 2x + 3y."
+    "concept": "Simplifying Like Terms",
+    "description": "Combine like terms to tidy up long expressions."
   },
   {
     "id": "w7",
-    "title": "7. Puzzle Peak",
-    "icon": "⛰️",
+    "title": "7. Fraction Field",
+    "icon": "🌾",
     "range": [61, 70],
-    "concept": "Word Problems",
-    "description": "Solve real-life gadget mysteries by evaluating substitution steps."
+    "concept": "Division & Fraction Form",
+    "description": "Express division as fractions like n/2 and (x + 4)/3."
   },
   {
     "id": "w8",
-    "title": "8. Mixed Meadow",
-    "icon": "🌾",
+    "title": "8. Word Problem Woods",
+    "icon": "🌲",
     "range": [71, 80],
-    "concept": "Mixed Operations",
-    "description": "Test your mastery across all substitution operation types."
+    "concept": "Real-World Contexts",
+    "description": "Translate everyday story problems into algebraic expressions."
   },
   {
     "id": "w9",
-    "title": "9. Speed Station",
-    "icon": "⚡",
+    "title": "9. Mixed Market",
+    "icon": "🧺",
     "range": [81, 90],
-    "concept": "Rapid Substitution",
-    "description": "Fast-paced evaluation of expressions to build automaticity!"
+    "concept": "Mixed Skills",
+    "description": "Combine forming, simplifying, and evaluating in mixed scenarios."
   },
   {
     "id": "w10",
-    "title": "10. Mastery Mountain",
+    "title": "10. Challenge Castle",
     "icon": "🏰",
     "range": [91, 100],
-    "concept": "Mastery Boss Round",
-    "description": "Solve multi-step, advanced Grade 6 PSLE-style substitution challenges!"
+    "concept": "Mastery Gate",
+    "description": "Solve multi-step, advanced PSLE-style algebraic challenges!"
   }
 ]
