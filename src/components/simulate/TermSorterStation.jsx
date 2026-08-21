@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Sparkles, CheckCircle2, MoveRight, RotateCcw } from 'lucide-react';
 import { audioManager } from '../../utils/audio';
+import { FeedbackModal } from '../practice/FeedbackModal';
 
 export function TermSorterStation({ onStationComplete }) {
   const [problemIndex, setProblemIndex] = useState(0);
@@ -8,6 +9,9 @@ export function TermSorterStation({ onStationComplete }) {
   const [variableBin, setVariableBin] = useState([]);
   const [constantBin, setConstantBin] = useState([]);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [showFeedback, setShowFeedback] = useState(false);
+  const [isCorrectCheck, setIsCorrectCheck] = useState(false);
+  const [feedbackExplanation, setFeedbackExplanation] = useState('');
 
   const targets = [
     {
@@ -53,6 +57,7 @@ export function TermSorterStation({ onStationComplete }) {
     setVariableBin([]);
     setConstantBin([]);
     setIsSuccess(false);
+    setShowFeedback(false);
   }, [problemIndex]);
 
   const handleCardClick = (card) => {
@@ -83,23 +88,34 @@ export function TermSorterStation({ onStationComplete }) {
 
   const handleCheck = () => {
     const totalPlaced = variableBin.length + constantBin.length;
-    if (totalPlaced === current.cards.length) {
+    const allPlaced = totalPlaced === current.cards.length;
+    const varCorrect = variableBin.every(c => c.type === 'var');
+    const constCorrect = constantBin.every(c => c.type === 'const');
+    const correct = allPlaced && varCorrect && constCorrect;
+
+    setIsCorrectCheck(correct);
+    if (correct) {
       setIsSuccess(true);
-      audioManager.playPhrase('feedback_correct');
-      setTimeout(() => {
-        if (problemIndex < targets.length - 1) {
-          setProblemIndex(prev => prev + 1);
-        } else {
-          onStationComplete();
-        }
-      }, 1200);
+      setFeedbackExplanation(`Spot on! ${current.expr} simplifies cleanly to ${current.simplified}!`);
     } else {
-      audioManager.playPhrase('feedback_incorrect');
+      setFeedbackExplanation(`Not quite! Sort all variable terms into the variable bin and numbers into the constant bin.`);
+    }
+    setShowFeedback(true);
+  };
+
+  const handleFeedbackContinue = () => {
+    setShowFeedback(false);
+    if (isCorrectCheck) {
+      if (problemIndex < targets.length - 1) {
+        setProblemIndex(prev => prev + 1);
+      } else {
+        onStationComplete();
+      }
     }
   };
 
   return (
-    <div className="w-full h-full flex flex-col justify-between p-2 md:p-3 select-none">
+    <div className="w-full h-full flex flex-col justify-between p-2 md:p-3 select-none relative">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
@@ -204,6 +220,16 @@ export function TermSorterStation({ onStationComplete }) {
           <span>Simplify & Check</span>
         </button>
       </div>
+
+      {/* 1-Second Auto-Advancing Practice Phase Popup */}
+      {showFeedback && (
+        <FeedbackModal
+          isCorrect={isCorrectCheck}
+          correctAnswer={current.simplified}
+          explanation={feedbackExplanation}
+          onContinue={handleFeedbackContinue}
+        />
+      )}
     </div>
   );
 }

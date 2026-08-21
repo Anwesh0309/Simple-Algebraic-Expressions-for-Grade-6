@@ -1,12 +1,16 @@
 import React, { useState, useEffect } from 'react';
-import { Sparkles, Plus, Minus, Trash2, CheckCircle2, RefreshCw } from 'lucide-react';
+import { Sparkles, Plus, Minus, CheckCircle2, RefreshCw } from 'lucide-react';
 import { audioManager } from '../../utils/audio';
+import { FeedbackModal } from '../practice/FeedbackModal';
 
 export function TileTableStation({ onStationComplete }) {
   const [problemIndex, setProblemIndex] = useState(0);
   const [xTiles, setXTiles] = useState(0);
   const [unitTiles, setUnitTiles] = useState(0);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [showFeedback, setShowFeedback] = useState(false);
+  const [isCorrectCheck, setIsCorrectCheck] = useState(false);
+  const [feedbackExplanation, setFeedbackExplanation] = useState('');
 
   const targets = [
     { expr: "3x + 2", targetX: 3, targetUnit: 2, audioId: "sim_st1_target1" },
@@ -19,28 +23,36 @@ export function TileTableStation({ onStationComplete }) {
   useEffect(() => {
     audioManager.playPhrase(current.audioId);
     setIsSuccess(false);
+    setShowFeedback(false);
   }, [problemIndex]);
 
   const handleCheck = () => {
-    if (xTiles === current.targetX && unitTiles === current.targetUnit) {
+    const correct = xTiles === current.targetX && unitTiles === current.targetUnit;
+    setIsCorrectCheck(correct);
+    if (correct) {
       setIsSuccess(true);
-      audioManager.playPhrase('feedback_correct');
-      setTimeout(() => {
-        if (problemIndex < targets.length - 1) {
-          setXTiles(0);
-          setUnitTiles(0);
-          setProblemIndex(prev => prev + 1);
-        } else {
-          onStationComplete();
-        }
-      }, 1200);
+      setFeedbackExplanation(`Spot on! You built ${current.expr} using ${current.targetX} 'x' tiles and ${current.targetUnit} unit tiles.`);
     } else {
-      audioManager.playPhrase('feedback_incorrect');
+      setFeedbackExplanation(`Target is ${current.expr}. You built ${xTiles}x + ${unitTiles}. Adjust your tiles and try again!`);
+    }
+    setShowFeedback(true);
+  };
+
+  const handleFeedbackContinue = () => {
+    setShowFeedback(false);
+    if (isCorrectCheck) {
+      if (problemIndex < targets.length - 1) {
+        setXTiles(0);
+        setUnitTiles(0);
+        setProblemIndex(prev => prev + 1);
+      } else {
+        onStationComplete();
+      }
     }
   };
 
   return (
-    <div className="w-full h-full flex flex-col justify-between p-2 md:p-3 select-none">
+    <div className="w-full h-full flex flex-col justify-between p-2 md:p-3 select-none relative">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
@@ -170,6 +182,16 @@ export function TileTableStation({ onStationComplete }) {
           <span>Check Tiles</span>
         </button>
       </div>
+
+      {/* 1-Second Auto-Advancing Practice Phase Popup */}
+      {showFeedback && (
+        <FeedbackModal
+          isCorrect={isCorrectCheck}
+          correctAnswer={current.expr}
+          explanation={feedbackExplanation}
+          onContinue={handleFeedbackContinue}
+        />
+      )}
     </div>
   );
 }

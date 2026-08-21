@@ -1,11 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { Sparkles, CheckCircle2, Scale, Plus, Minus } from 'lucide-react';
 import { audioManager } from '../../utils/audio';
+import { FeedbackModal } from '../practice/FeedbackModal';
 
 export function BalanceBenchStation({ onStationComplete }) {
   const [problemIndex, setProblemIndex] = useState(0);
   const [xValue, setXValue] = useState(1);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [showFeedback, setShowFeedback] = useState(false);
+  const [isCorrectCheck, setIsCorrectCheck] = useState(false);
+  const [feedbackExplanation, setFeedbackExplanation] = useState('');
 
   const targets = [
     { expr: "2x + 5", targetX: 4, evaluated: 13, audioId: "sim_st2_target1" },
@@ -18,6 +22,7 @@ export function BalanceBenchStation({ onStationComplete }) {
   useEffect(() => {
     audioManager.playPhrase(current.audioId);
     setIsSuccess(false);
+    setShowFeedback(false);
     setXValue(1);
   }, [problemIndex]);
 
@@ -33,23 +38,30 @@ export function BalanceBenchStation({ onStationComplete }) {
   const isBalanced = xValue === current.targetX;
 
   const handleCheck = () => {
-    if (isBalanced) {
+    const correct = isBalanced;
+    setIsCorrectCheck(correct);
+    if (correct) {
       setIsSuccess(true);
-      audioManager.playPhrase('feedback_correct');
-      setTimeout(() => {
-        if (problemIndex < targets.length - 1) {
-          setProblemIndex(prev => prev + 1);
-        } else {
-          onStationComplete();
-        }
-      }, 1200);
+      setFeedbackExplanation(`Perfect Balance! Substituting x = ${current.targetX} into ${current.expr} equals ${current.evaluated}.`);
     } else {
-      audioManager.playPhrase('feedback_incorrect');
+      setFeedbackExplanation(`Scale unbalanced! When x = ${xValue}, ${current.expr} = ${liveVal}, but target is ${current.evaluated}. Adjust x!`);
+    }
+    setShowFeedback(true);
+  };
+
+  const handleFeedbackContinue = () => {
+    setShowFeedback(false);
+    if (isCorrectCheck) {
+      if (problemIndex < targets.length - 1) {
+        setProblemIndex(prev => prev + 1);
+      } else {
+        onStationComplete();
+      }
     }
   };
 
   return (
-    <div className="w-full h-full flex flex-col justify-between p-2 md:p-3 select-none">
+    <div className="w-full h-full flex flex-col justify-between p-2 md:p-3 select-none relative">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
@@ -146,6 +158,16 @@ export function BalanceBenchStation({ onStationComplete }) {
           <span>Check Balance</span>
         </button>
       </div>
+
+      {/* 1-Second Auto-Advancing Practice Phase Popup */}
+      {showFeedback && (
+        <FeedbackModal
+          isCorrect={isCorrectCheck}
+          correctAnswer={`x = ${current.targetX}`}
+          explanation={feedbackExplanation}
+          onContinue={handleFeedbackContinue}
+        />
+      )}
     </div>
   );
 }
